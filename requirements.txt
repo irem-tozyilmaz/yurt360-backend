@@ -1,4 +1,4 @@
-﻿flask
+flask
 gunicorn
 flask-cors
 psycopg2-binary
