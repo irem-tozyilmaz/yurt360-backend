@@ -860,7 +860,8 @@ def laundry_detail(randevu_id):
     conn.close()
     return jsonify({"message": "Randevu guncellendi", "durum": durum}), 200
 
-    @app.route("/laundry/completed", methods=["DELETE"])
+
+@app.route("/laundry/completed", methods=["DELETE"])
 def delete_completed_laundry():
     conn = get_db_connection()
     cur = conn.cursor()
@@ -875,7 +876,6 @@ def delete_completed_laundry():
     conn.commit()
     conn.close()
     return jsonify({"silinen": silinen, "message": f"{silinen} kayit temizlendi."}), 200
-
 
 @app.route("/laundry/completed", methods=["DELETE"])
 def delete_completed_laundry():
