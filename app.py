@@ -861,6 +861,23 @@ def laundry_detail(randevu_id):
     return jsonify({"message": "Randevu guncellendi", "durum": durum}), 200
 
 
+@app.route("/laundry/completed", methods=["DELETE"])
+def delete_completed_laundry():
+    conn = get_db_connection()
+    cur = conn.cursor()
+    ensure_schema(cur)
+    cur.execute(
+        """
+        DELETE FROM "CamasirRandevulari"
+        WHERE LOWER(COALESCE("Durum", '')) IN ('tamamlandi', 'tamamlandı', 'bitti', 'iptal', 'gecmis', 'geçmiş')
+        """
+    )
+    silinen = cur.rowcount
+    conn.commit()
+    conn.close()
+    return jsonify({"silinen": silinen, "message": f"{silinen} kayit temizlendi."}), 200
+
+
 @app.route("/linen", methods=["GET", "POST"])
 def linen():
     conn = get_db_connection()
