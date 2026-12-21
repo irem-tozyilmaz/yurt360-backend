@@ -10,6 +10,9 @@ KYK/öğrenci yurtları için geliştirilen web ve mobil yönetim uygulamasını
 - **Çamaşırhane & Nevresim:** Makine arıza durumu, çakışma kontrollü randevu ve 7 günlük kural kontrollü nevresim talebi (`/laundry/*`, `/linen/*`)
 - **Öğrenci Pazaryeri:** İlan CRUD işlemleri ve alıcı-satıcı satın alma talepleri (`/marketplace/*`)
 
+
+Not: Bu proje bir prototiptir. Şifrelerin hash'lenmesi ve yetkilendirme (token tabanlı oturum) henüz eklenmemiştir; sıradaki geliştirme adımlarıdır.
+
 ## Kullanılan Teknolojiler
 - Python, Flask, Flask-CORS
 - PostgreSQL (`psycopg2`)
